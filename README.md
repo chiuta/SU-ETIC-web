@@ -31,6 +31,13 @@ De la acea dată JavaScript-ul din `index.html` (blocul `ANTET FESTIV`) ascunde 
 și reafișează antetul clasic — nu e nevoie de nicio intervenție. Data se schimbă din constanta
 `FESTIV_PANA_LA`; fără JavaScript se afișează mereu antetul clasic.
 
+## Actualizarea paginii
+
+`index.html` se editează direct (este un singur fișier). Butonul „Salvează pagina” din secțiunea
+*Despre site* exportă o copie **curată** a paginii (stare inițială, fără atribute injectate de extensii
+de browser) — folosește-l dacă vrei să reîncarci fișierul pe server, nu „Salvează ca…” din browser,
+care îngheață starea curentă a interfeței (meniuri deschise, pagina activă etc.).
+
 ## Publicare pe GitHub Pages
 
 Settings → Pages → *Deploy from a branch* → ramura `main`, folderul `/ (root)`.
