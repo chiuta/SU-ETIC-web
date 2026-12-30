@@ -4,7 +4,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#132c50">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SU-ETIC — Despre site</title>
+<title>SU-ETIC — Acasă</title>
 <style>@font-face {
   font-family: 'Montserrat';
   font-style: normal;
@@ -4151,7 +4151,7 @@ body.printing .page {
     <div class="logo-text-wrap"><span class="logo-name">SU-ETIC</span><span class="logo-sub">Împreună, construim excelența<br>în educația timpurie.</span></div>
   </a>
   <nav class="main-nav" id="main-nav" role="navigation" aria-label="Navigare principală">
-    <button type="button" onclick="showPage('acasa')" data-page="acasa" class="nav-btn" aria-current="false">Acasă</button>
+    <button type="button" onclick="showPage('acasa')" data-page="acasa" class="nav-btn active" aria-current="page">Acasă</button>
     <div class="nav-group" id="grp-proiect">
       <button type="button" class="nav-group-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleGrp('grp-proiect')">Proiect <span class="caret">▾</span></button>
       <div class="nav-dropdown">
@@ -4186,11 +4186,11 @@ body.printing .page {
     <button type="button" onclick="showPage('noutati')" data-page="noutati" class="nav-btn" aria-current="false">Noutăți</button>
     <button type="button" onclick="showPage('conferinta')" data-page="conferinta" class="nav-btn" aria-current="false">🎤 Conferința de lansare</button>
     <button type="button" onclick="showPage('galerie')" data-page="galerie" class="nav-btn" aria-current="false">📷 Galerie foto</button>
-    <div class="nav-group open" id="grp-mai-mult">
-      <button class="nav-group-btn act" type="button" onclick="toggleGrp('grp-mai-mult')" aria-haspopup="true" aria-expanded="true">Mai mult <span class="caret">▾</span></button>
+    <div class="nav-group" id="grp-mai-mult">
+      <button class="nav-group-btn" type="button" onclick="toggleGrp('grp-mai-mult')" aria-haspopup="true" aria-expanded="false">Mai mult <span class="caret">▾</span></button>
       <div class="nav-dropdown">
         <button type="button" onclick="showPage('contact')" data-page="contact" class="nav-btn" aria-current="false">Contact</button>
-        <button type="button" onclick="showPage('despre')" data-page="despre" class="nav-btn active" aria-current="page">Despre site</button>
+        <button type="button" onclick="showPage('despre')" data-page="despre" class="nav-btn" aria-current="false">Despre site</button>
         <button type="button" onclick="showPage('termeni')" data-page="termeni" class="nav-btn" aria-current="false">Termeni și condiții</button>
         <button type="button" onclick="showPage('confidentialitate')" data-page="confidentialitate" class="nav-btn" aria-current="false">Confidențialitate</button>
       </div>
@@ -4207,7 +4207,7 @@ body.printing .page {
   <button class="nav-toggle" id="nav-toggle" aria-label="Deschide meniul de navigare" aria-expanded="false" aria-controls="main-nav" style="display:none"><span></span><span></span><span></span></button>
 </div>
 </header>
-<div class="page" id="page-acasa">
+<div class="page active" id="page-acasa">
 
 <section class="hero" aria-labelledby="h1" id="main-content" style="background:#132c50;display:block">
   <div class="hero-inner">
@@ -5913,7 +5913,7 @@ body.printing .page {
 </div>
 </section>
 </div>
-<div class="page active" id="page-despre">
+<div class="page" id="page-despre">
   <div class="sub-hero"><div class="sub-hero-inner">
     <div class="breadcrumb"><button type="button" onclick="showPage('acasa')">Acasă</button><span class="sep">›</span><span class="cur">Despre această pagină</span></div>
     <h1>Despre această pagină</h1>
