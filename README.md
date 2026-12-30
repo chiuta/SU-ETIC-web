@@ -25,11 +25,11 @@ Pentru a adăuga sau a scoate poze se modifică doar fișierele din `poze/` și 
 
 ## Antetul festiv (sărbători 2026–2027)
 
-Pagina afișează în locul barei de cofinanțare un antet festiv „La mulți ani 2027!” (cu emblema UE,
-Guvernul României și siglele tuturor partenerilor), **până la 12 ianuarie 2027, ora 00:00 (ora locală)**.
-De la acea dată JavaScript-ul din `index.html` (blocul `ANTET FESTIV`) ascunde automat antetul festiv
-și reafișează antetul clasic — nu e nevoie de nicio intervenție. Data se schimbă din constanta
-`FESTIV_PANA_LA`; fără JavaScript se afișează mereu antetul clasic.
+Între **1 ianuarie 2027, 00:00** și **luni, 11 ianuarie 2027, 00:00** (ora locală) pagina afișează în locul
+barei de cofinanțare un antet festiv „La mulți ani 2027!” (cu emblema UE, Guvernul României și siglele
+tuturor partenerilor). În afara acestui interval JavaScript-ul din `index.html` (blocul `ANTET FESTIV`)
+afișează antetul clasic — totul automat, fără intervenție. Datele se schimbă din constantele
+`FESTIV_DE_LA` / `FESTIV_PANA_LA`; fără JavaScript se afișează mereu antetul clasic.
 
 ## Actualizarea paginii
 
