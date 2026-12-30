@@ -4108,6 +4108,122 @@ body.printing .page {
 .festiv-bar[hidden],.cofin-bar[hidden]{display:none}
 .festiv-img{display:block;width:100%;max-width:1490px;height:auto;margin:0 auto}
 .festiv-bar .cofin-decl{margin-top:.4rem}
+
+/* ══════════ OPTIMIZĂRI RESPONSIVE (bloc final — are prioritate față de regulile de mai sus) ══════════ */
+/* Rândul de acces rapid: cele 12 butoane pe UN singur rând pe desktop */
+.icon-nav .icon-nav-inner{display:flex !important;flex-wrap:nowrap !important;justify-content:center !important;align-items:stretch !important;gap:.4rem !important;grid-template-columns:none !important}
+.icon-nav .in-item{flex:1 1 0 !important;width:auto !important;min-width:0 !important;max-width:104px !important;padding:.7rem .25rem !important;gap:.5rem !important}
+.icon-nav .in-circle{width:50px !important;height:50px !important;font-size:1.25rem !important}
+.icon-nav .in-label{font-size:.6rem !important;letter-spacing:.03em !important;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:1180px){
+  .icon-nav .in-circle{width:46px !important;height:46px !important;font-size:1.1rem !important}
+  .icon-nav .in-label{font-size:.56rem !important}
+  .icon-nav .in-item{padding:.6rem .2rem !important}
+}
+/* Tabletă (landscape și portrait): 6 pe rând, două rânduri egale */
+@media(max-width:1023px){
+  .icon-nav .icon-nav-inner{display:grid !important;grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:.5rem !important}
+  .icon-nav .in-item{max-width:none !important;flex:none !important;width:auto !important;padding:.65rem .3rem !important}
+  .icon-nav .in-circle{width:50px !important;height:50px !important;font-size:1.2rem !important}
+  .icon-nav .in-label{font-size:.6rem !important}
+}
+/* Telefon: 4 pe rând (3 rânduri) */
+@media(max-width:600px){
+  .icon-nav{padding:1.25rem .75rem !important}
+  .icon-nav .icon-nav-inner{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:.3rem !important}
+  .icon-nav .in-item{padding:.5rem .15rem !important;gap:.4rem !important}
+  .icon-nav .in-circle{width:44px !important;height:44px !important;font-size:1.05rem !important}
+  .icon-nav .in-label{font-size:.55rem !important}
+}
+@media(max-width:360px){
+  .icon-nav .icon-nav-inner{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+}
+
+/* Tabletă landscape (769–1100px): meniul principal nu mai încape pe un rând → meniu „hamburger”, ca pe mobil */
+@media(max-width:1100px){
+  .nav-toggle{display:flex !important}
+  .main-nav{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    background:#fff;border-bottom:2px solid var(--bord);
+    flex-direction:column;align-items:stretch;padding:.5rem;
+    box-shadow:var(--sh2);z-index:300;margin-left:0;max-height:80vh;overflow-y:auto;
+  }
+  .main-nav.open{display:flex}
+  .main-nav>a,.main-nav>button,.main-nav .nav-group{width:100%}
+  .main-nav a,.main-nav button{padding:.7rem 1rem;width:100%;text-align:left;border-radius:var(--r);font-size:.9rem}
+  .main-nav .nav-group{flex-direction:column;align-items:flex-start}
+  .main-nav .nav-group-btn{width:100%;justify-content:space-between}
+  .main-nav .nav-dropdown{position:static;transform:none;box-shadow:none;border:none;border-left:2px solid var(--bord);border-radius:0;min-width:0;width:100%;margin:.1rem 0 .3rem .75rem;padding:.1rem 0;background:transparent}
+  .main-nav .nav-dropdown button{padding-left:1.25rem}
+  header{position:relative}
+  .header-inner{gap:.75rem}
+  .header-inner .logo-wrap{margin-right:auto}
+}
+/* Tabletă portrait și telefon: subtitlul logo-ului dispare, header mai compact */
+@media(max-width:768px){
+  .logo-sub{display:none !important}
+  .logo-wrap img{height:44px}
+}
+/* Tabele late pe ecrane mici: indiciu de derulare orizontală, lipit în stânga în timpul derulării */
+@media(max-width:900px){
+  .tbl-wrap,.bud-table-wrap{position:relative;-webkit-overflow-scrolling:touch}
+  .tbl-wrap::before,.bud-table-wrap::before{
+    content:"↔ Glisați orizontal pentru a vedea tot tabelul";
+    display:block;position:sticky;left:0;font-size:.7rem;color:var(--muted);
+    padding:.35rem .75rem;background:var(--off);border-bottom:1px solid var(--bord);
+  }
+  .tbl-wrap table,.bud-table-wrap table{min-width:560px}
+}
+/* Telefon: textele lungi din carduri nu mai forțează lățimea; butoanele-link se așază pe rânduri */
+@media(max-width:600px){
+  .ncard-link{margin-left:0 !important;margin-right:.75rem;margin-top:.5rem}
+  .ncard-body,.ncard-desc,.ncard-title{overflow-wrap:anywhere}
+  .festiv-bar .cofin-decl{font-size:.62rem;padding:0 .75rem}
+  .hero h1{font-size:1.55rem}
+  .sec h2{font-size:1.35rem}
+}
+
+/* Desktop îngust (1101–1340px): meniul principal compact, ca să încapă pe un rând fără depășire */
+@media(min-width:1101px) and (max-width:1340px){
+  .header-inner{gap:1rem}
+  .main-nav{gap:0}
+  .main-nav a,.main-nav button{padding:.4rem .45rem;font-size:.8rem}
+  .main-nav .nav-actions{margin-left:.25rem}
+  .main-nav .nav-action-lbl{display:none}
+  .main-nav .nav-action-btn{padding:.35rem .5rem}
+}
+/* Containerele de conținut nu pot fi împinse de tabele late (min-content) */
+.page,.sec-inner,.ncard-body,.conf-layout>*{min-width:0}
+.tbl-wrap,.bud-table-wrap{max-width:100%}
+/* Coduri lungi fără spații (ex. PEO/447/PEO_P5/OP4/…) nu mai lățesc pagina pe telefoane înguste */
+.page p,.page li,.page dd,.page .sec-intro,.page .hero-desc,.page .ncard-desc{overflow-wrap:anywhere}
+/* Meniul deschis pe tabletă/telefon (≤1100px): panou alb sub antet, submeniuri acordeon (stil unic, învinge regulile vechi) */
+@media(max-width:1100px){
+  .main-nav{display:none !important;position:absolute !important;top:100% !important;left:0 !important;right:0 !important;width:auto !important;margin:0 !important;
+    background:#fff !important;border-top:none !important;border-bottom:2px solid var(--bord) !important;box-shadow:var(--sh2) !important;
+    flex-direction:column !important;align-items:stretch !important;gap:0 !important;padding:.5rem !important;max-height:80vh !important;overflow-y:auto !important;z-index:300 !important}
+  .main-nav.open{display:flex !important}
+  .main-nav a,.main-nav button,.main-nav .nav-direct,.main-nav .nav-btn,.main-nav .nav-group-btn{display:flex !important;align-items:center !important;justify-content:space-between !important;
+    padding:.7rem 1rem !important;font-size:.9rem !important;font-weight:500 !important;width:100% !important;text-align:left !important;border-radius:var(--r) !important;
+    color:var(--navy) !important;background:transparent !important;border:none !important;margin:0 !important}
+  .main-nav button.active,.main-nav a.active,.main-nav .nav-btn.active{background:var(--light) !important;font-weight:600 !important}
+  .main-nav .nav-group{display:flex !important;flex-direction:column !important;align-items:stretch !important;width:100% !important;position:static !important}
+  .main-nav .nav-group-btn.act{color:var(--navy) !important}
+  .main-nav .caret{display:inline !important;font-size:.6em !important;opacity:.6 !important}
+  .main-nav .nav-dropdown{display:none !important;position:static !important;transform:none !important;box-shadow:none !important;border:none !important;border-left:3px solid var(--bord) !important;
+    border-radius:0 !important;min-width:0 !important;width:calc(100% - 1rem) !important;margin:.1rem 0 .4rem 1rem !important;padding:.15rem 0 !important;background:var(--off) !important;left:auto !important;top:auto !important}
+  .main-nav .nav-group.open>.nav-dropdown{display:block !important}
+  .main-nav .nav-dropdown button,.main-nav .nav-dropdown .nav-btn{padding:.6rem 1rem !important;font-size:.85rem !important;color:var(--muted) !important;font-weight:500 !important}
+  .main-nav .nav-dropdown button.active{color:var(--navy) !important;font-weight:600 !important;background:var(--light) !important}
+  .main-nav .nav-dropdown button:hover,.main-nav a:hover,.main-nav button:hover{color:var(--navy) !important;background:var(--light) !important}
+  .main-nav .nav-dropdown-divider{margin:.3rem 1rem !important;background:var(--bord) !important}
+  .main-nav .nav-actions{display:flex !important;flex-direction:row !important;gap:.5rem !important;padding:.6rem 1rem .25rem !important;border-top:1px solid var(--bord) !important;margin-top:.35rem !important;width:100% !important;background:transparent !important}
+  .main-nav .nav-actions .nav-action-btn{width:auto !important;flex:1 1 0 !important;justify-content:center !important;border:1px solid var(--bord) !important;padding:.55rem .75rem !important;font-size:.85rem !important}
+  .main-nav .nav-action-lbl{display:inline !important}
+}
+@media(max-width:1100px){
+  #main-nav .nav-btn.active,#main-nav button.active,#main-nav a.active,#main-nav .nav-dropdown .nav-btn.active{color:var(--navy) !important}
+}
 </style>
 </head>
 <body>
@@ -4340,14 +4456,14 @@ body.printing .page {
         <p style="font-size:.88rem;color:var(--muted);line-height:1.8">Managementul este asigurat de MEC împreună cu toți partenerii. Achizițiile publice se realizează centralizat de Beneficiar conform Legii nr. 98/2016. Include elaborarea planului de implementare, proceduri de monitorizare, strategie de management al riscului și rapoarte tehnico-financiare periodice.</p>
       </div>
       <div class="sec-hd"><span class="sec-label">Acțiunea 5.f.1</span><h2>A1 — Completarea cadrului de asigurare a calității (L1–L18)</h2><p class="sec-intro">Responsabil principal: ARACIP (P1)</p></div>
-      <table class="act-table">
+      <div class="tbl-wrap"><table class="act-table">
         <thead><tr><th style="width:42%">Subactivitate</th><th>Rezultate așteptate</th></tr></thead>
         <tbody>
           <tr><td><div class="act-num">SA1.1</div>Analiza cercetărilor actuale, bunelor practici și politicilor internaționale<div class="act-per">5 interviuri experți naționali · 20 interviuri directori/inspectori · 5 vizite de studiu · chestionar experți UE</div></td><td>Raport de analiză publicat pe www.edu.ro, cu hartă tematică a inițiativelor legislative necesare</td></tr>
           <tr><td><div class="act-num">SA1.2</div>Elaborarea și pilotarea setului unitar de standarde de calitate<div class="act-per">8 inspectorate școlare nominalizate prin Ordin de Ministru · acoperă: autorizare, dotare, personal, curriculum, evaluare, finanțare</div></td><td>Set unitar de standarde elaborat și pilotat · Ordin de Ministru pentru pilotare · Document ARACIP pentru aprobare</td></tr>
           <tr><td><div class="act-num">SA1.3</div>Valorificarea abordării Reggio Emilia ca fundament legislativ<div class="act-per">6 întâlniri CNSET, din care 3 hibrid cu Ministerul Educației din Italia și Fundația Reggio Children (FRC)</div></td><td>Document-cadru Reggio Emilia + Program-cadru de dezvoltare a sistemului național unitar, propus spre aprobare prin Ordin de Ministru</td></tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
   </section>
   <section class="sec sec-alt">
