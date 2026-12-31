@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-31",
+  "url": "https://su-etic.ro/#acasa",
+  "tool": "Lighthouse 13.9.1, emulare mobil, rețea încetinită (RTT 150 ms, 1.6 Mbps), CPU ×4",
+  "scores": {
+    "performance": 52,
+    "accessibility": 90,
+    "bestPractices": 100,
+    "seo": 82
+  },
+  "metrics": {
+    "fcp": 25.4,
+    "lcp": 25.4,
+    "tbt": 201,
+    "cls": 0,
+    "si": 25.4,
+    "ttfb": 328
+  },
+  "probleme": [
+    {
+      "categorie": "performance",
+      "audit": "first-contentful-paint",
+      "scor": 0,
+      "titlu": "First Contentful Paint"
+    },
+    {
+      "categorie": "performance",
+      "audit": "largest-contentful-paint",
+      "scor": 0,
+      "titlu": "Largest Contentful Paint"
+    },
+    {
+      "categorie": "performance",
+      "audit": "total-blocking-time",
+      "scor": 0.89,
+      "titlu": "Total Blocking Time"
+    },
+    {
+      "categorie": "performance",
+      "audit": "speed-index",
+      "scor": 0,
+      "titlu": "Speed Index"
+    },
+    {
+      "categorie": "accessibility",
+      "audit": "color-contrast",
+      "scor": 0,
+      "titlu": "Background and foreground colors do not have a sufficient contrast ratio."
+    },
+    {
+      "categorie": "accessibility",
+      "audit": "heading-order",
+      "scor": 0,
+      "titlu": "Heading elements are not in a sequentially-descending order"
+    },
+    {
+      "categorie": "accessibility",
+      "audit": "link-in-text-block",
+      "scor": 0,
+      "titlu": "Links rely on color to be distinguishable."
+    },
+    {
+      "categorie": "accessibility",
+      "audit": "landmark-one-main",
+      "scor": 0,
+      "titlu": "Document does not have a main landmark."
+    },
+    {
+      "categorie": "seo",
+      "audit": "meta-description",
+      "scor": 0,
+      "titlu": "Document does not have a meta description"
+    },
+    {
+      "categorie": "seo",
+      "audit": "link-text",
+      "scor": 0,
+      "titlu": "Links do not have descriptive text"
+    }
+  ]
+}

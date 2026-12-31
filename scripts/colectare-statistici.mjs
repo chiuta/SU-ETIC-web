@@ -57,7 +57,7 @@ const lunar = {}; for (const d of zile) { const m = d.slice(0, 7); lunar[m] = lu
 /* ── 3. commit-uri (longevitate, mentenanță) ── */
 const commits = await ghAll(`/repos/${REPO}/commits`);
 const cLunar = {}; const autori = {};
-for (const c of commits) { const d = c.commit?.author?.date || c.commit?.committer?.date; if (!d) continue; cLunar[ym(d)] = (cLunar[ym(d)] || 0) + 1; const login = c.author?.login || ''; const a = login === 'chiuta' ? 'Alexio' : (login || c.commit?.author?.name || '?'); autori[a] = (autori[a] || 0) + 1; }
+for (const c of commits) { const d = c.commit?.author?.date || c.commit?.committer?.date; if (!d) continue; cLunar[ym(d)] = (cLunar[ym(d)] || 0) + 1; const login = c.author?.login || ''; const a = (login === 'chiuta' || login === 'AlexioTROM' || /chiu/i.test(c.commit?.author?.name||'')) ? 'Alexio' : (login || c.commit?.author?.name || '?'); autori[a] = (autori[a] || 0) + 1; }
 const primulCommit = commits.length ? commits[commits.length - 1].commit.author.date : repo.created_at;
 const ultimulCommit = commits.length ? commits[0].commit.author.date : repo.pushed_at;
 const zileOnline = Math.max(1, Math.round((now - new Date(primulCommit)) / 864e5));
@@ -93,6 +93,8 @@ await Promise.all(extLinks.map(async u => { try { const ctl = new AbortControlle
 linkuri.sort((a, b) => a.url.localeCompare(b.url));
 const linkOK = linkuri.filter(l => l.status >= 200 && l.status < 400).length, linkBot = linkuri.filter(l => l.status === 403 || l.status === 429).length, linkRupte = linkuri.filter(l => l.status === 404 || l.status === 410 || l.status === 0).length;
 
+/* ── Lighthouse (dacă a rulat înainte) ── */
+const LH = await readJSON(`${OUT}/lighthouse.json`, null);
 /* ── asamblare ── */
 const G = {
   generat_la: iso(now), depozit: REPO, site: SITE, sursa: 'GitHub API + GitHub Actions (fără servicii terțe)',
@@ -101,6 +103,7 @@ const G = {
   longevitate: { primul_commit: primulCommit, ultimul_commit: ultimulCommit, zile_online: zileOnline, commituri: commits.length, commituri_lunar: Object.keys(cLunar).sort().map(m => ({ luna: m, commituri: cLunar[m] })), autori: Object.entries(autori).map(([nume, n]) => ({ nume, commituri: n })).sort((a, b) => b.commituri - a.commituri), implementari_pages: deployments.length, ultima_implementare: deployments[0]?.created_at || null },
   disponibilitate: { acum, ...dispon },
   continut: { pagini: pagini.length, lista_pagini: pagini, noutati: ncards, documente_legate: docLinks.length, linkuri_externe: extLinks.length, imagini_inline: imgInline, fotografii_galerie: poze, zile_galerie: zileGalerie, marime_index_bytes: sz, cuvinte: cuvinte, fisier_unic: true, dependente_externe: 0 },
+  lighthouse: LH,
   linkuri: { total: linkuri.length, ok: linkOK, blocate_pentru_roboti: linkBot, rupte: linkRupte, detalii: linkuri },
 };
 await mkdir(`${OUT}/arhiva`, { recursive: true });
@@ -166,7 +169,10 @@ ${traficOK ? `- Vizualizări ale depozitului GitHub (toate zilele observate): **
 - Conținut popular: ${paths.length ? paths.slice(0, 5).map(p => `${p.path} (${p.count})`).join(', ') : 'încă neînregistrat'}.` : '- API-ul GitHub Traffic nu a fost accesibil la această rulare (vezi README: secretul `STATS_TOKEN`).'}
 - Notă metodologică: GitHub Pages nu înregistrează vizitele paginilor servite; cifrele de mai sus privesc depozitul. Pe site, fiecare pagină are un contor local de vizualizări (în browserul vizitatorului), iar pagina *Statistici vizite* afișează aceste date fără a transmite nimic către terți.
 
-## 7. Mentenanță, securitate și integritate
+## 7. Calitate, mentenanță, securitate și integritate
+
+${LH ? `- Audit Lighthouse (${LH.tool}, ${LH.date}): **Performanță ${LH.scores.performance}**, **Accesibilitate ${LH.scores.accessibility}**, **Bune practici ${LH.scores.bestPractices}**, **SEO ${LH.scores.seo}** (FCP ${LH.metrics.fcp} s, LCP ${LH.metrics.lcp} s, TBT ${LH.metrics.tbt} ms, CLS ${LH.metrics.cls}). Scorul de performanță pe mobil reflectă alegerea deliberată a unui fișier unic, auto-conținut, descărcat o singură dată și funcțional offline.` : '- Audit Lighthouse: încă nemăsurat.'}
+- Pagina publică *Calitate și securitate* afișează aceste scoruri și verifică, la fiecare vizită, în browserul vizitatorului: HTTPS, CSP, cookie-uri, scripturi terțe, gazde externe, stocare locală, urmărire.
 
 - Fără server, fără bază de date, fără autentificare → suprafață de atac minimă; HTTPS impus de GitHub Pages.
 - Verificarea automată a celor **${ro(linkuri.length)} linkuri externe**: **${ro(linkOK)} funcționale**, ${ro(linkBot)} protejate anti-robot (ex. edu.ro — funcționează pentru vizitatori umani), **${ro(linkRupte)} rupte**${linkRupte ? ` (${linkuri.filter(l => l.status === 404 || l.status === 410 || l.status === 0).map(l => l.url).join(', ')})` : ''}.

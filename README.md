@@ -65,6 +65,15 @@ Actions* ca `STATS_TOKEN`. Fără el, restul statisticilor se colectează oricum
 exclusiv pe GitHub nu poate număra vizitatorii site-ului. „Vizualizările depozitului” privesc pagina depozitului pe
 GitHub. Pe site, contorul de vizualizări din josul fiecărei pagini este local (browserul vizitatorului).
 
+### 1b. Pagina „Calitate și securitate” (`#calitate`)
+
+După modelul fan.fediverse.ro/#/pagina/calitate: scoruri **Lighthouse** (performanță, accesibilitate, bune practici,
+SEO) măsurate în GitHub Actions la fiecare rulare (`stats/lighthouse.json`, istoric în `stats/lighthouse-istoric.csv`),
+performanță în direct (TTFB, FCP, LCP, CLS, încărcare, date, cereri), verificări de securitate făcute în browserul
+vizitatorului (HTTPS, CSP, referrer, cookie-uri, scripturi terțe, gazde externe, iframe-uri, stocare locală, urmărire,
+`rel=noopener`), măsurile de securitate aplicate și `/.well-known/security.txt`. Pagina are CSP (meta), politică de
+referrer și `rel="noopener"` pe toate linkurile externe.
+
 ### 2. Raportul de sustenabilitate (`RAPORT-SUSTENABILITATE.md`)
 
 Generat la fiecare rulare, după modelul „Justificarea sustenabilității — infrastructura digitală ETIC”:

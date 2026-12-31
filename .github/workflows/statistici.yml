@@ -27,6 +27,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Audit Lighthouse (performanță, accesibilitate, bune practici, SEO)
+        continue-on-error: true
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          npx --yes lighthouse@latest https://su-etic.ro/ --output=json --output-path=./lh.json \
+            --chrome-flags="--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage" --quiet \
+            --only-categories=performance,accessibility,best-practices,seo
+          node scripts/lighthouse-extract.mjs lh.json
       - name: Colectează statisticile și generează raportul
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

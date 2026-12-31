@@ -1,0 +1,7 @@
+# security.txt — site-ul proiectului SU-ETIC (su-etic.ro)
+Contact: mailto:contact@su-etic.ro
+Contact: https://github.com/chiuta/SU-ETIC-web/issues
+Expires: 2027-12-31T21:59:59.000Z
+Preferred-Languages: ro, en
+Canonical: https://su-etic.ro/.well-known/security.txt
+Policy: https://su-etic.ro/#calitate
