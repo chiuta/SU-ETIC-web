@@ -4262,6 +4262,12 @@ p.pvc_stats:empty{display:none}
 .vs-note{background:var(--off);border:1px solid var(--bord);border-radius:var(--r);padding:.75rem 1rem}
 @media(max-width:1023px){.vs-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.vs-three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.vs-two,.vs-three{grid-template-columns:1fr}.vs-kpi-val{font-size:1.25rem}}
+.vs-sep{border:0;border-top:2px dashed var(--bord);margin:2.5rem 0 1.5rem}
+.vs-global-meta{font-size:.78rem;color:var(--muted);margin:.25rem 0 1rem}
+.vs-files{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.vs-files a{font-size:.78rem;font-weight:600;color:var(--navy);border:1px solid var(--bord);border-radius:var(--r);padding:.35rem .7rem;text-decoration:none;background:#fff}
+.vs-files a:hover{background:var(--light)}
+.vs-warn{background:#fff8e6;border:1px solid #f0d58c;border-radius:var(--r);padding:.75rem 1rem;font-size:.85rem;color:#5a4300;line-height:1.6}
 @media print{p.pvc_stats,.vs-actions{display:none}}
 </style>
 </head>
@@ -6115,7 +6121,7 @@ p.pvc_stats:empty{display:none}
           <tr><td>Beneficiar</td><td>Ministerul Educației și Cercetării</td></tr>
           <tr><td>Site oficial</td><td><a href="https://www.su-etic.ro" target="_blank" rel="noopener">www.su-etic.ro ↗</a></td></tr>
           <tr><td>Fonturi</td><td>Montserrat &amp; Roboto — integrate inline (fără Google Fonts)</td></tr>
-          <tr><td>Statistici vizite</td><td>Contor de vizualizări pe fiecare pagină și <button type="button" class="vs-link" onclick="showPage('statistici')">statistici detaliate</button> — calculate exclusiv local, în browserul vizitatorului (localStorage), fără server și fără cookie-uri</td></tr>
+          <tr><td>Statistici vizite</td><td><button type="button" class="vs-link" onclick="showPage('statistici')">Statistici globale</button> colectate cu Umami (instanță proprie, fără cookie-uri, fără date personale, conform GDPR) și arhivate periodic în depozitul GitHub al site-ului pentru raportare; separat, un contor local de vizualizări pe fiecare pagină (localStorage)</td></tr>
           <tr><td>Date personale</td><td>Pagina nu conține date cu caracter personal. Toate informațiile sunt de natură instituțională/publică.</td></tr>
         </tbody></table></div>
       </div>
@@ -6412,6 +6418,7 @@ p.pvc_stats:empty{display:none}
 
         <h2>9. Cookie-uri și tehnologii similare</h2>
         <p>Site-ul <strong>su-etic.ro</strong> utilizează exclusiv cookie-uri tehnice esențiale, necesare pentru funcționarea corectă a platformei. Nu sunt utilizate cookie-uri de analiză, marketing sau profilare. Prin continuarea navigării, utilizatorul își exprimă acordul pentru utilizarea acestor cookie-uri funcționale.</p>
+        <p><strong>Statistici de trafic.</strong> Pentru raportarea activității proiectului, site-ul măsoară traficul cu <strong>Umami</strong>, un instrument de analiză open-source găzduit pe un server propriu (stats.etic.tf), fără cookie-uri, fără identificatori persistenți și fără transmiterea datelor către terți. Sunt înregistrate doar date agregate și anonime: pagina vizitată, data și ora, țara (dedusă din adresa IP, care nu este stocată), tipul de dispozitiv, browserul, sistemul de operare, limba și sursa de trafic. Aceste date nu permit identificarea persoanelor și nu constituie date cu caracter personal în sensul GDPR. Statisticile agregate sunt publicate pe pagina <button type="button" class="vs-link" onclick="showPage('statistici')">Statistici vizite</button>. Suplimentar, contorul de vizualizări afișat pe fiecare pagină este păstrat exclusiv în browserul vizitatorului (localStorage) și nu este transmis nicăieri.</p>
         <hr>
 
         <h2>10. Actualizarea politicii</h2>
@@ -7258,12 +7265,15 @@ document.addEventListener("keydown",function(e){
   <div class="sub-hero"><div class="sub-hero-inner">
     <div class="breadcrumb"><button type="button" onclick="showPage('acasa')">Acasă</button><span class="sep">›</span><span class="cur">Statistici vizite</span></div>
     <h1>Statistici vizite</h1>
-    <p class="sub-desc">Contorul de vizualizări al acestui site și statistici detaliate despre vizite — calculate și păstrate exclusiv în browserul dumneavoastră (localStorage). Nimic nu este trimis către vreun server.</p>
+    <p class="sub-desc">Statisticile globale ale site-ului (toți vizitatorii, colectate cu Umami și arhivate periodic în depozitul GitHub al site-ului) și, separat, contorul local al acestui browser.</p>
   </div></div>
   <section class="sec">
     <div class="sec-inner">
+      <span class="sec-label">Statistici globale — toți vizitatorii</span>
+      <div id="stats-global" aria-live="polite"><p class="vs-small">Se încarcă statisticile globale…</p></div>
+      <hr class="vs-sep">
       <div class="vs-toolbar">
-        <span class="sec-label">Statistici locale</span>
+        <span class="sec-label">Statisticile acestui browser</span>
         <div class="vs-actions">
           <button type="button" class="vs-btn" onclick="SUSTATS.exportJSON()">⬇ Export JSON</button>
           <button type="button" class="vs-btn" onclick="SUSTATS.exportCSV()">⬇ Export CSV</button>
@@ -7947,6 +7957,52 @@ Promise.all(GAL_ZILE.map(galIncarcaZi)).then(function(listePeZi){
 
 
 <script>
+/* ══════════ STATISTICI GLOBALE — Umami (stats.etic.tf), ca la ETIC-web ══════════
+   Completați WEBSITE_ID cu ID-ul site-ului „su-etic.ro” creat în panoul Umami. Cât timp e gol, nimic nu se încarcă.
+   SHARE_URL (opțional): adresa publică „Share URL” a panoului Umami, afișată pe pagina Statistici vizite.
+   Vizitatorii anonimi trebuie să poată accesa /script.js și /api/send (aplicația Umami publică în YunoHost). */
+var SUETIC_STATS_CONFIG = {
+  STATS_SCRIPT: 'https://stats.etic.tf/script.js',
+  WEBSITE_ID: '',
+  SHARE_URL: '',
+  GLOBAL_JSON: 'stats/global.json'
+};
+(function(){
+  var C=SUETIC_STATS_CONFIG;
+  function slugOf(){var a=document.querySelector('.page.active');return a?a.id.replace(/^page-/,''):'acasa';}
+  function titleOf(){return document.title;}
+  function trackPage(){
+    var slug=slugOf();
+    if(window.umami&&typeof umami.track==='function'){try{umami.track(function(p){return Object.assign({},p,{url:slug==='acasa'?'/':'/#'+slug,title:titleOf()});});}catch(e){}}
+  }
+  window.suEticTrackEvent=function(name,data){if(window.umami&&typeof umami.track==='function'){try{umami.track(name,data||{});}catch(e){}}};
+  if(C.STATS_SCRIPT&&C.WEBSITE_ID&&location.protocol!=='file:'){
+    var s=document.createElement('script'); s.defer=true; s.src=C.STATS_SCRIPT;
+    s.setAttribute('data-website-id',C.WEBSITE_ID); s.setAttribute('data-auto-track','false');
+    s.onload=function(){trackPage();};
+    document.head.appendChild(s);
+    /* fiecare schimbare de pagină = o vizualizare (rutare prin hash, ca la ETIC-web) */
+    var _sp2=window.showPage; window.showPage=function(id){_sp2.apply(this,arguments);trackPage();};
+    /* evenimente utile pentru raportare */
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[href]'); if(!a)return;
+      var h=a.getAttribute('href')||'';
+      if(/\.(pdf|zip|docx?|xlsx?)(\?|$)/i.test(h))suEticTrackEvent('descarcare-document',{fisier:h.split('/').pop().slice(0,80),pagina:slugOf()});
+      else if(/^mailto:/i.test(h))suEticTrackEvent('contact-email',{pagina:slugOf()});
+      else if(/^https?:/i.test(h)&&!/su-etic\.ro/.test(h))suEticTrackEvent('link-extern',{domeniu:(h.match(/^https?:\/\/([^\/]+)/)||[])[1]||'',pagina:slugOf()});
+    },true);
+    document.addEventListener('click',function(e){
+      var b=e.target.closest&&e.target.closest('button'); if(!b)return;
+      if(b.classList.contains('nf-btn'))suEticTrackEvent('filtru-noutati',{filtru:b.getAttribute('data-filter')});
+      else if(b.id==='save-btn')suEticTrackEvent('salvare-pagina');
+      else if(/openPrez/.test(b.getAttribute('onclick')||''))suEticTrackEvent('prezentare');
+      else if(/printPage/.test(b.getAttribute('onclick')||''))suEticTrackEvent('tiparire');
+      else if(b.closest('.gal-card'))suEticTrackEvent('galerie-foto',{zi:(b.closest('[data-day]')||{}).getAttribute?(b.closest('[data-day]')||{getAttribute:function(){return ''}}).getAttribute('data-day'):''});
+    },true);
+  }
+})();
+</script>
+<script>
 /* ══════════ CONTOR DE VIZUALIZĂRI + STATISTICI DETALIATE (local, per browser — ca la ETIC-web) ══════════ */
 (function(){
   var KEY='suetic_stats', SKEY='suetic_sesiune', MAX_SESS=400, MAX_DAYS=400;
@@ -8002,7 +8058,7 @@ Promise.all(GAL_ZILE.map(galIncarcaZi)).then(function(listePeZi){
     cur={slug:slug,t0:Date.now()};
     store(KEY,D); sstore(SKEY,s);
     renderCounter(slug,day);
-    if(slug==='statistici')render();
+    if(slug==='statistici'){render();renderGlobal();}
   }
   function renderCounter(slug,day){
     var el=document.getElementById('pvc_stats_'+slug); if(!el)return;
@@ -8014,10 +8070,10 @@ Promise.all(GAL_ZILE.map(galIncarcaZi)).then(function(listePeZi){
   /* ── grafice (o singură serie, o singură nuanță; etichete în culoarea textului) ── */
   function barChart(labels,values,opts){
     opts=opts||{}; var W=opts.w||720,H=opts.h||200,padL=36,padB=28,padT=14,padR=6;
-    var max=Math.max.apply(null,values.concat([1])); var n=values.length; var iw=(W-padL-padR)/n; var bw=Math.max(2,iw-2);
+    var max=Math.max.apply(null,values.concat([1])); var n=values.length; var iw=(W-padL-padR)/n; var bw=Math.min(Math.max(2,iw-2),120); var off=(iw-bw)/2;
     var s='<svg class="vs-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(opts.aria||'Grafic')+'" preserveAspectRatio="xMidYMid meet">';
     var steps=Math.max(1,Math.min(4,max)); for(var g=0;g<=steps;g++){var y=padT+(H-padT-padB)*g/steps;var v=Math.round(max*(1-g/steps));s+='<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+y+'" y2="'+y+'" class="vs-grid"/><text x="'+(padL-6)+'" y="'+(y+4)+'" class="vs-ax" text-anchor="end">'+v+'</text>';}
-    values.forEach(function(v,i){var h=(H-padT-padB)*v/max;var x=padL+i*iw+1;var y=H-padB-h;
+    values.forEach(function(v,i){var h=(H-padT-padB)*v/max;var x=padL+i*iw+off;var y=H-padB-h;
       s+='<g class="vs-bar"><title>'+esc(opts.tip?opts.tip(i):labels[i]+': '+v)+'</title><rect x="'+x+'" y="'+padT+'" width="'+bw+'" height="'+(H-padT-padB)+'" class="vs-hit"/><rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(h,v>0?2:0)+'" rx="2" class="vs-fill"/>'+(v>0&&n<=31?'<text x="'+(x+bw/2)+'" y="'+(y-4)+'" class="vs-val" text-anchor="middle">'+v+'</text>':'')+'</g>';
       var step=opts.labelEvery||1; if(i%step===0)s+='<text x="'+(x+bw/2)+'" y="'+(H-8)+'" class="vs-ax" text-anchor="middle">'+esc(labels[i])+'</text>';});
     return s+'</svg>';
@@ -8071,11 +8127,42 @@ Promise.all(GAL_ZILE.map(galIncarcaZi)).then(function(listePeZi){
     root.innerHTML=h;
   }
   function download(name,mime,text){var b=new Blob([text],{type:mime}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);}
+  /* ── statistici globale (Umami, arhivate de GitHub Actions în stats/global.json) ── */
+  function renderGlobal(){
+    var box=document.getElementById('stats-global'); if(!box)return;
+    var C=window.SUETIC_STATS_CONFIG||{}; var url=C.GLOBAL_JSON||'stats/global.json';
+    var share=C.SHARE_URL?'<p class="vs-global-meta">Panou live: <a href="'+esc(C.SHARE_URL)+'" target="_blank" rel="noopener">'+esc(C.SHARE_URL)+'</a></p>':'';
+    if(location.protocol==='file:'){box.innerHTML='<p class="vs-warn">Statisticile globale se încarcă doar când pagina e servită de pe web (GitHub Pages / su-etic.ro), nu dintr-un fișier local.</p>'+share;return;}
+    fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(G){
+      var P=G.perioade||{},T=P.total||{},L30=P.ultimele30zile||{},L7=P.ultimele7zile||{},LC=P.lunaCurenta||{},LP=P.lunaPrecedenta||{};
+      var h='<p class="vs-global-meta">Sursă: Umami ('+esc((G.sursa||'').replace(/^https?:\/\//,''))+') · instantaneu generat la '+fmtTs(Date.parse(G.generat_la))+' · perioada: de la '+fmtTs(Date.parse(T.de_la))+'</p>'+share;
+      h+='<div class="vs-kpis">'
+        +kpi('Vizualizări în total',fmt(T.vizualizari||0),fmt(T.vizite||0)+' vizite')
+        +kpi('Vizitatori unici',fmt(T.vizitatori||0),'rată de respingere '+(T.rata_respingere_pct||0)+'%')
+        +kpi('Ultimele 30 de zile',fmt(L30.vizualizari||0)+' <small>vizualizări</small>',fmt(L30.vizitatori||0)+' vizitatori · 7 zile: '+fmt(L7.vizualizari||0))
+        +kpi('Luna curentă',fmt(LC.vizualizari||0)+' <small>vizualizări</small>',fmt(LC.vizitatori||0)+' vizitatori')
+        +kpi('Luna precedentă',fmt(LP.vizualizari||0)+' <small>vizualizări</small>',fmt(LP.vizitatori||0)+' vizitatori · '+fmt(LP.vizite||0)+' vizite')
+        +kpi('Durată medie vizită',fmtDur(T.durata_medie_s||0),'timp total '+fmtDur(T.timp_total_s||0))
+        +'</div>';
+      var lun=G.lunar||[]; if(lun.length){h+='<h2 class="vs-h2">Vizualizări pe lună</h2>'+barChart(lun.map(function(r){return r.luna.slice(5)+'/'+r.luna.slice(2,4);}),lun.map(function(r){return r.vizualizari;}),{w:720,h:200,aria:'Vizualizări pe lună',tip:function(i){return lun[i].luna+': '+lun[i].vizualizari+' vizualizări, '+lun[i].sesiuni+' sesiuni';}});}
+      var zil=G.zilnic||[]; if(zil.length){var z=zil.slice(-30);h+='<h2 class="vs-h2">Vizualizări pe zi — ultimele 30 de zile (toți vizitatorii)</h2>'+barChart(z.map(function(r){return r.zi.slice(8)+'.'+r.zi.slice(5,7);}),z.map(function(r){return r.vizualizari;}),{w:720,h:200,labelEvery:3,aria:'Vizualizări pe zi',tip:function(i){return fmtDate(z[i].zi)+': '+z[i].vizualizari+' vizualizări, '+z[i].sesiuni+' sesiuni';}});}
+      var M=G.metrici||{}; var tot=function(a){return (a||[]).reduce(function(x,r){return x+r.valoare;},0);};
+      var mt=function(title,arr,c1,c2,n){arr=(arr||[]).slice(0,n||10);var t=tot(arr);return '<div><h2 class="vs-h2">'+title+'</h2>'+table([c1,c2,'Pondere'],arr.map(function(r){var pct=t?Math.round(100*r.valoare/t):0;return [esc(r.nume||'—'),fmt(r.valoare),'<span class="vs-pct"><span class="vs-pctbar" style="width:'+pct+'%"></span>'+pct+'%</span>'];}))+'</div>';};
+      h+='<h2 class="vs-h2">Cele mai vizitate pagini</h2>'+table(['Pagina','Vizualizări','Pondere'],(M.url||[]).slice(0,15).map(function(r){var t=tot(M.url);var pct=t?Math.round(100*r.valoare/t):0;var slug=(r.nume||'').replace(/^\/?#?/,'')||'acasa';return ['<button type="button" class="vs-link" onclick="showPage(\''+esc(slug)+'\')">'+esc(pageName(slug))+'</button> <span class="vs-path">'+esc(r.nume||'/')+'</span>',fmt(r.valoare),'<span class="vs-pct"><span class="vs-pctbar" style="width:'+pct+'%"></span>'+pct+'%</span>'];}));
+      h+='<div class="vs-three">'+mt('Țări',M.country,'Țară','Vizite')+mt('Surse de trafic',M.referrer,'Sursă','Vizite')+mt('Dispozitive',M.device,'Tip','Vizite')+mt('Browsere',M.browser,'Browser','Vizite')+mt('Sisteme de operare',M.os,'Sistem','Vizite')+mt('Limbi',M.language,'Limbă','Vizite')+'</div>';
+      if((M.event||[]).length)h+=mt('Evenimente (descărcări de documente, galerie, contact etc.)',M.event,'Eveniment','Număr',20);
+      h+='<div class="vs-files"><a href="stats/global.json" download>⬇ global.json</a><a href="stats/lunar.csv" download>⬇ lunar.csv</a><a href="stats/zilnic-90-zile.csv" download>⬇ zilnic-90-zile.csv</a><a href="stats/pagini.csv" download>⬇ pagini.csv</a><a href="stats/surse.csv" download>⬇ surse.csv</a><a href="stats/tari.csv" download>⬇ tari.csv</a><a href="stats/evenimente.csv" download>⬇ evenimente.csv</a><a href="https://github.com/chiuta/SU-ETIC-web/tree/main/stats/arhiva" target="_blank" rel="noopener">📁 arhiva lunară ↗</a></div>';
+      box.innerHTML=h;
+    }).catch(function(){
+      box.innerHTML='<p class="vs-warn">Statisticile globale nu sunt încă disponibile: fișierul <code>stats/global.json</code> nu a fost generat. El este produs automat de acțiunea GitHub „Statistici vizite (arhivare Umami)” după configurarea secretelor (vezi README) și, pentru colectare, după completarea <code>WEBSITE_ID</code> în <code>index.html</code>.</p>'+share;
+    });
+  }
   window.SUSTATS={
     data:function(){return D;},
-    render:render,
-    exportJSON:function(){closePage();download('su-etic-statistici-'+isoDay(new Date())+'.json','application/json;charset=utf-8',JSON.stringify(D,null,2));},
-    exportCSV:function(){closePage();var rows=[['Pagina','Vizualizari','Timp total (s)','Ultima vizualizare']];Object.keys(D.pages).forEach(function(k){var p=D.pages[k];rows.push([pageName(k),p.total,Math.round(p.time||0),p.last?new Date(p.last).toISOString():'']);});rows.push([]);rows.push(['Zi','Vizualizari']);Object.keys(D.days).sort().forEach(function(k){rows.push([k,D.days[k]]);});var csv='\uFEFF'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(';');}).join('\r\n');download('su-etic-statistici-'+isoDay(new Date())+'.csv','text/csv;charset=utf-8',csv);},
+    render:function(){render();renderGlobal();},
+    renderGlobal:renderGlobal,
+    exportJSON:function(){closePage();if(window.suEticTrackEvent)suEticTrackEvent('export-statistici',{format:'json'});download('su-etic-statistici-'+isoDay(new Date())+'.json','application/json;charset=utf-8',JSON.stringify(D,null,2));},
+    exportCSV:function(){closePage();if(window.suEticTrackEvent)suEticTrackEvent('export-statistici',{format:'csv'});var rows=[['Pagina','Vizualizari','Timp total (s)','Ultima vizualizare']];Object.keys(D.pages).forEach(function(k){var p=D.pages[k];rows.push([pageName(k),p.total,Math.round(p.time||0),p.last?new Date(p.last).toISOString():'']);});rows.push([]);rows.push(['Zi','Vizualizari']);Object.keys(D.days).sort().forEach(function(k){rows.push([k,D.days[k]]);});var csv='\uFEFF'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(';');}).join('\r\n');download('su-etic-statistici-'+isoDay(new Date())+'.csv','text/csv;charset=utf-8',csv);},
     reset:function(){if(!confirm('Ștergeți toate statisticile locale de vizite din acest browser? Acțiunea nu poate fi anulată.'))return;try{localStorage.removeItem(KEY);sessionStorage.removeItem(SKEY);}catch(e){}location.reload();}
   };
   var _rz;window.addEventListener('resize',function(){clearTimeout(_rz);_rz=setTimeout(function(){if(activeSlug()==='statistici')render();},250);});

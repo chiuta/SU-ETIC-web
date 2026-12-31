@@ -38,17 +38,49 @@ afișează antetul clasic — totul automat, fără intervenție. Datele se schi
 de browser) — folosește-l dacă vrei să reîncarci fișierul pe server, nu „Salvează ca…” din browser,
 care îngheață starea curentă a interfeței (meniuri deschise, pagina activă etc.).
 
-## Contorul de vizualizări și statisticile
+## Statistici de vizitare
+
+Site-ul are două niveluri de statistici, afișate pe pagina **Mai mult → Statistici vizite** (`#statistici`):
+
+### 1. Statistici globale, permanente (Umami) — pentru raportare
+
+Traficul tuturor vizitatorilor este măsurat cu **Umami** (open-source, fără cookie-uri, conform GDPR), pe
+instanța proprie `https://stats.etic.tf` — aceeași folosită de etic.tf / ETIC-web. Fiecare schimbare de pagină
+(rutare prin `#hash`) este trimisă ca vizualizare, plus evenimente utile raportării: `descarcare-document`
+(PDF/ZIP), `galerie-foto`, `filtru-noutati`, `prezentare`, `tiparire`, `contact-email`, `link-extern`,
+`export-statistici`, `salvare-pagina`.
+
+**Configurare (o singură dată):**
+
+1. **Umami accesibil public.** În YunoHost → *Utilizatori → Permisiuni* (sau *Aplicații → Umami → Permisiuni*),
+   adaugă grupul **Vizitatori** la aplicația Umami. Verificare: `https://stats.etic.tf/script.js` trebuie să
+   răspundă cu JavaScript (200), nu cu redirect către `/yunohost/sso`. Fără acest pas trackerul nu se încarcă
+   pentru public (așa este, în prezent, și pe etic.tf).
+2. **Site nou în Umami:** *Settings → Websites → Add website*, nume `SU-ETIC`, domeniu `su-etic.ro`. Copiază
+   **Website ID** și pune-l în `index.html`, în `SUETIC_STATS_CONFIG.WEBSITE_ID`. Opțional: *Enable share URL*
+   și pune adresa în `SHARE_URL` — apare ca „Panou live” pe pagina Statistici vizite.
+3. **Arhivarea în repo (GitHub Actions):** în *Settings → Secrets and variables → Actions* adaugă
+   `UMAMI_WEBSITE_ID` (același ID), `UMAMI_USERNAME`, `UMAMI_PASSWORD` (un cont Umami, ideal unul dedicat,
+   doar cu drept de vizualizare) și, dacă instanța nu e stats.etic.tf, `UMAMI_URL`. Alternativ `UMAMI_API_KEY`.
+   Apoi *Actions → Statistici vizite (arhivare Umami) → Run workflow* pentru prima rulare.
+
+Acțiunea (`.github/workflows/statistici.yml`, Ubuntu 26.04, Node 24, fără dependențe) rulează **săptămânal
+(luni)** și **pe 1 ale fiecărei luni**, execută `scripts/umami-snapshot.mjs` și face commit în `stats/`:
+
+| Fișier | Conținut |
+|---|---|
+| `stats/global.json` | tot instantaneul: perioade (total, 30 zile, 7 zile, luna curentă, luna precedentă), serie lunară, serie zilnică 90 zile, metrici (pagini, surse, țări, dispozitive, browsere, SO, limbi, rezoluții, evenimente) |
+| `stats/lunar.csv`, `zilnic-90-zile.csv`, `pagini.csv`, `surse.csv`, `tari.csv`, `evenimente.csv` | tabele gata de pus într-un raport |
+| `stats/arhiva/AAAA-LL.json` | câte un instantaneu pe lună (istoricul rămâne în Git) |
+
+Pagina *Statistici vizite* citește `stats/global.json` și afișează indicatorii, graficele și tabelele, cu
+linkuri de descărcare pentru fiecare CSV. Istoricul complet al cifrelor e în istoricul Git al folderului `stats/`.
+
+### 2. Statisticile acestui browser (local)
 
 La fel ca la ETIC-web, fiecare pagină are în josul ei un contor „N vizualizări în total, M vizualizări astăzi”,
-iar pagina **Mai mult → Statistici vizite** (`#statistici`) afișează statistici detaliate: vizualizări pe zi
-(30 de zile), pe ore și pe zile ale săptămânii, pe pagini (pondere, timp mediu și total, ultima vizualizare),
-sesiuni (durată, rată de respingere, pagini/sesiune, traseu), dispozitive, browsere, sisteme de operare,
-rezoluții, limbă, surse de trafic — cu export JSON/CSV și resetare.
-
-Site-ul fiind static, fără server, totul se calculează și se păstrează **local, în browserul vizitatorului**
-(`localStorage`, cheia `suetic_stats`; sesiunea în `sessionStorage`). Nu se folosesc cookie-uri și nu se
-transmit date. Pentru statistici globale, reale, ar fi nevoie de un serviciu extern (ex. Umami, ca la ETIC-web).
+iar secțiunea a doua a paginii *Statistici vizite* detaliază vizitele **din browserul curent** (localStorage,
+cheia `suetic_stats`): pe zi/ore/zile ale săptămânii, pe pagini, sesiuni, dispozitive etc., cu export JSON/CSV.
 
 ## Publicare pe GitHub Pages
 
