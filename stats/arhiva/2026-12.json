@@ -1,29 +1,25 @@
 {
-  "generat_la": "2026-12-31T17:48:14.712Z",
+  "generat_la": "2026-12-31T17:48:54.125Z",
   "depozit": "chiuta/SU-ETIC-web",
   "site": "https://su-etic.ro",
   "sursa": "GitHub API + GitHub Actions (fără servicii terțe)",
   "depozit_info": {
     "creat_la": "2026-12-30T12:13:50Z",
-    "ultimul_push": "2026-12-31T17:30:49Z",
+    "ultimul_push": "2026-12-31T17:48:34Z",
     "marime_kb": 691870,
     "ramura": "main",
     "pages": true,
     "domeniu": "su-etic.ro",
     "https": true,
-    "stare_pages": "built"
+    "stare_pages": "building"
   },
   "trafic": {
-    "disponibil": true,
-    "nota": "Trafic al depozitului GitHub (pagina depozitului și clonările); GitHub oferă 14 zile glisante — aici sunt păstrate toate zilele observate.",
+    "disponibil": false,
+    "nota": "API-ul Traffic nu a fost accesibil (necesită un token cu drept de administrare: STATS_TOKEN).",
     "total_vizualizari": 0,
     "total_vizitatori": 0,
     "total_clonari": 46,
-    "ultimele_14_zile": {
-      "vizualizari": 0,
-      "vizitatori": 0,
-      "clonari": 46
-    },
+    "ultimele_14_zile": null,
     "zilnic": [
       {
         "zi": "2026-12-17",
@@ -137,19 +133,19 @@
   },
   "longevitate": {
     "primul_commit": "2026-12-30T12:18:21Z",
-    "ultimul_commit": "2026-12-31T17:30:45Z",
+    "ultimul_commit": "2026-12-31T17:48:31Z",
     "zile_online": 1,
-    "commituri": 15,
+    "commituri": 16,
     "commituri_lunar": [
       {
         "luna": "2026-12",
-        "commituri": 15
+        "commituri": 16
       }
     ],
     "autori": [
       {
         "nume": "AlexioTROM",
-        "commituri": 14
+        "commituri": 15
       },
       {
         "nume": "Alexio",
@@ -164,21 +160,21 @@
       {
         "url": "https://su-etic.ro/",
         "status": 200,
-        "ms": 1267,
+        "ms": 785,
         "bytes": 7525947,
         "ok": true
       },
       {
         "url": "https://su-etic.ro/index.html",
         "status": 200,
-        "ms": 104,
+        "ms": 58,
         "bytes": 7525947,
         "ok": true
       },
       {
         "url": "https://su-etic.ro/poze/2026-05-07/manifest.txt",
         "status": 200,
-        "ms": 23,
+        "ms": 15,
         "bytes": 1079,
         "ok": true
       }
@@ -241,45 +237,45 @@
   },
   "linkuri": {
     "total": 103,
-    "ok": 86,
-    "blocate_pentru_roboti": 4,
+    "ok": 95,
+    "blocate_pentru_roboti": 3,
     "rupte": 4,
     "detalii": [
       {
         "url": "https://aracip.eu",
-        "status": 503
+        "status": 200
       },
       {
         "url": "https://aracip.eu/categorii-documente/achizitii-publice-su-etic",
-        "status": 503
+        "status": 200
       },
       {
         "url": "https://aracip.eu/categorii-documente/comunicate-su-etic-id-333468",
-        "status": 503
+        "status": 200
       },
       {
         "url": "https://aracip.eu/categorii-documente/concursuri-su-etic",
-        "status": 503
+        "status": 200
       },
       {
         "url": "https://aracip.eu/categorii-documente/noutati-su-etic",
-        "status": 503
+        "status": 200
       },
       {
         "url": "https://aracip.eu/categorii-documente/rezultate-atinse-su-etic",
-        "status": 503
+        "status": 200
       },
       {
         "url": "https://aracip.eu/storage/app/media/2025/SU_ETIC/16122025-su-etic-anunt-concurs-nr-1.pdf",
-        "status": 503
+        "status": 200
       },
       {
         "url": "https://aracip.eu/storage/app/media/2025/SU_ETIC/Rezultatele%20finale%20privind%20verificarea%20eligibilit%C4%83%C8%9Bii%20%C8%99i%20evaluarea%20dosarelor%20de%20candidatur%C4%83_SU-ETIC.pdf",
-        "status": 503
+        "status": 200
       },
       {
         "url": "https://aracip.eu/storage/app/media/2025/SU_ETIC/Rezultatele%20privind%20verificarea%20eligibilit%C4%83%C8%9Bii%20%C8%99i%20evaluarea%20dosarelor%20de%20candidatur%C4%83_SU-ETIC.pdf",
-        "status": 503
+        "status": 200
       },
       {
         "url": "https://educardia.eu/",
@@ -287,7 +283,7 @@
       },
       {
         "url": "https://flourishproject.mt/",
-        "status": 202
+        "status": 520
       },
       {
         "url": "https://fonduri-ue.ro",
@@ -620,7 +616,7 @@
       },
       {
         "url": "https://www.instagram.com/eticproiect",
-        "status": 429
+        "status": 200
       },
       {
         "url": "https://www.mfe.gov.ro",
