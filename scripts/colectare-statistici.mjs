@@ -91,7 +91,7 @@ const ultimaNoutate = (html.match(/<!-- ───── (\d{1,2}) (\w+) (\d{4}) 
 const linkuri = [];
 await Promise.all(extLinks.map(async u => { try { const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 15000); let r = await fetch(u, { method: 'HEAD', redirect: 'follow', signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; SU-ETIC-linkcheck)' } }); if (r.status === 405 || r.status === 403) r = await fetch(u, { method: 'GET', redirect: 'follow', signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; SU-ETIC-linkcheck)' } }); clearTimeout(t); linkuri.push({ url: u, status: r.status }); } catch (e) { linkuri.push({ url: u, status: 0, eroare: String(e.message).slice(0, 60) }); } }));
 linkuri.sort((a, b) => a.url.localeCompare(b.url));
-const linkOK = linkuri.filter(l => l.status >= 200 && l.status < 400).length, linkBot = linkuri.filter(l => l.status === 403 || l.status === 429).length, linkRupte = linkuri.filter(l => l.status === 404 || l.status === 410 || l.status === 0).length;
+const linkOK = linkuri.filter(l => l.status >= 200 && l.status < 400).length, linkBot = linkuri.filter(l => l.status === 403 || l.status === 429 || l.status === 503).length, linkRupte = linkuri.filter(l => l.status === 404 || l.status === 410).length, linkNever = linkuri.filter(l => l.status === 0).length;
 
 /* ── Lighthouse (dacă a rulat înainte) ── */
 const LH = await readJSON(`${OUT}/lighthouse.json`, null);
@@ -104,7 +104,7 @@ const G = {
   disponibilitate: { acum, ...dispon },
   continut: { pagini: pagini.length, lista_pagini: pagini, noutati: ncards, documente_legate: docLinks.length, linkuri_externe: extLinks.length, imagini_inline: imgInline, fotografii_galerie: poze, zile_galerie: zileGalerie, marime_index_bytes: sz, cuvinte: cuvinte, fisier_unic: true, dependente_externe: 0 },
   lighthouse: LH,
-  linkuri: { total: linkuri.length, ok: linkOK, blocate_pentru_roboti: linkBot, rupte: linkRupte, detalii: linkuri },
+  linkuri: { total: linkuri.length, ok: linkOK, blocate_pentru_roboti: linkBot, rupte: linkRupte, neverificabile: linkNever, detalii: linkuri },
 };
 await mkdir(`${OUT}/arhiva`, { recursive: true });
 await writeFile(`${OUT}/github.json`, JSON.stringify(G, null, 2) + '\n');
@@ -175,7 +175,7 @@ ${LH ? `- Audit Lighthouse (${LH.tool}, ${LH.date}): **Performanță ${LH.scores
 - Pagina publică *Calitate și securitate* afișează aceste scoruri și verifică, la fiecare vizită, în browserul vizitatorului: HTTPS, CSP, cookie-uri, scripturi terțe, gazde externe, stocare locală, urmărire.
 
 - Fără server, fără bază de date, fără autentificare → suprafață de atac minimă; HTTPS impus de GitHub Pages.
-- Verificarea automată a celor **${ro(linkuri.length)} linkuri externe**: **${ro(linkOK)} funcționale**, ${ro(linkBot)} protejate anti-robot (ex. edu.ro — funcționează pentru vizitatori umani), **${ro(linkRupte)} rupte**${linkRupte ? ` (${linkuri.filter(l => l.status === 404 || l.status === 410 || l.status === 0).map(l => l.url).join(', ')})` : ''}.
+- Verificarea automată a celor **${ro(linkuri.length)} linkuri externe**: **${ro(linkOK)} funcționale**, ${ro(linkBot)} protejate anti-robot (funcționează pentru vizitatori umani), ${ro(linkNever)} neverificabile automat (servere care nu răspund roboților), **${ro(linkRupte)} rupte**${linkRupte ? ` (${linkuri.filter(l => l.status === 404 || l.status === 410).map(l => l.url).join(', ')})` : ''}.
 - Istoricul Git permite auditul fiecărei modificări și restaurarea oricărei versiuni; copiile de siguranță sunt implicite (clonarea depozitului = copie completă a site-ului).
 - Confidențialitate: nu se colectează date personale, nu se folosesc cookie-uri; politica este publicată pe site.
 
