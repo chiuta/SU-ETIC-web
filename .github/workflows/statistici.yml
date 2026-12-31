@@ -1,41 +1,44 @@
-name: Statistici vizite (arhivare Umami)
+name: Statistici și raport de sustenabilitate
 
-# Preia periodic statisticile din Umami (stats.etic.tf) și le salvează în repo, în folderul stats/,
-# pentru raportare (activitate expert IT, sustenabilitate). Rulează săptămânal și la cerere.
+# 100 % pe GitHub: API-ul GitHub (trafic depozit, commit-uri, Pages), măsurători din Actions (disponibilitate,
+# linkuri, conținut) → stats/ + RAPORT-SUSTENABILITATE.md, pentru raportarea activității și a sustenabilității.
 on:
   schedule:
-    - cron: '17 3 * * 1'        # luni, 03:17 UTC (05:17 ora României, iarna)
-    - cron: '41 3 1 * *'        # pe 1 ale lunii, 03:41 UTC — instantaneul de închidere a lunii precedente
+    - cron: '23 3 * * *'        # zilnic, 03:23 UTC
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html', 'poze/**']
 
 permissions:
   contents: write
 
 concurrency:
-  group: statistici
+  group: statistici-su-etic
   cancel-in-progress: false
 
 jobs:
-  arhivare:
+  statistici:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Preia statisticile din Umami
+      - name: Colectează statisticile și generează raportul
         env:
-          UMAMI_URL: ${{ secrets.UMAMI_URL || 'https://stats.etic.tf' }}
-          UMAMI_USERNAME: ${{ secrets.UMAMI_USERNAME }}
-          UMAMI_PASSWORD: ${{ secrets.UMAMI_PASSWORD }}
-          UMAMI_API_KEY: ${{ secrets.UMAMI_API_KEY }}
-          UMAMI_WEBSITE_ID: ${{ secrets.UMAMI_WEBSITE_ID }}
-        run: node scripts/umami-snapshot.mjs
-      - name: Publică în repo
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+          SITE_URL: https://su-etic.ro
+        run: node scripts/colectare-statistici.mjs
+      - name: Publică în depozit
         run: |
           git config user.name "Alexio"
           git config user.email "alexio@trom.tf"
-          git add stats/
+          git pull --rebase -q || true
+          git add stats/ RAPORT-SUSTENABILITATE.md
           if git diff --cached --quiet; then echo "Nicio schimbare."; exit 0; fi
-          git commit -m "Statistici: instantaneu Umami $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git commit -m "Statistici: instantaneu $(date -u +'%Y-%m-%d %H:%M UTC') [skip ci]"
           git push

@@ -38,49 +38,45 @@ afișează antetul clasic — totul automat, fără intervenție. Datele se schi
 de browser) — folosește-l dacă vrei să reîncarci fișierul pe server, nu „Salvează ca…” din browser,
 care îngheață starea curentă a interfeței (meniuri deschise, pagina activă etc.).
 
-## Statistici de vizitare
+## Statistici permanente și raport de sustenabilitate — 100 % pe GitHub
 
-Site-ul are două niveluri de statistici, afișate pe pagina **Mai mult → Statistici vizite** (`#statistici`):
+Totul rulează în GitHub Actions (Ubuntu 26.04, Node 24, fără dependențe, fără servicii terțe) și se
+afișează pe pagina **Mai mult → Statistici vizite** (`#statistici`), în trei secțiuni:
 
-### 1. Statistici globale, permanente (Umami) — pentru raportare
+### 1. Statistici GitHub și disponibilitate (`stats/`)
 
-Traficul tuturor vizitatorilor este măsurat cu **Umami** (open-source, fără cookie-uri, conform GDPR), pe
-instanța proprie `https://stats.etic.tf` — aceeași folosită de etic.tf / ETIC-web. Fiecare schimbare de pagină
-(rutare prin `#hash`) este trimisă ca vizualizare, plus evenimente utile raportării: `descarcare-document`
-(PDF/ZIP), `galerie-foto`, `filtru-noutati`, `prezentare`, `tiparire`, `contact-email`, `link-extern`,
-`export-statistici`, `salvare-pagina`.
-
-**Configurare (o singură dată):**
-
-1. **Umami accesibil public.** În YunoHost → *Utilizatori → Permisiuni* (sau *Aplicații → Umami → Permisiuni*),
-   adaugă grupul **Vizitatori** la aplicația Umami. Verificare: `https://stats.etic.tf/script.js` trebuie să
-   răspundă cu JavaScript (200), nu cu redirect către `/yunohost/sso`. Fără acest pas trackerul nu se încarcă
-   pentru public (așa este, în prezent, și pe etic.tf).
-2. **Site nou în Umami:** *Settings → Websites → Add website*, nume `SU-ETIC`, domeniu `su-etic.ro`. Copiază
-   **Website ID** și pune-l în `index.html`, în `SUETIC_STATS_CONFIG.WEBSITE_ID`. Opțional: *Enable share URL*
-   și pune adresa în `SHARE_URL` — apare ca „Panou live” pe pagina Statistici vizite.
-3. **Arhivarea în repo (GitHub Actions):** în *Settings → Secrets and variables → Actions* adaugă
-   `UMAMI_WEBSITE_ID` (același ID), `UMAMI_USERNAME`, `UMAMI_PASSWORD` (un cont Umami, ideal unul dedicat,
-   doar cu drept de vizualizare) și, dacă instanța nu e stats.etic.tf, `UMAMI_URL`. Alternativ `UMAMI_API_KEY`.
-   Apoi *Actions → Statistici vizite (arhivare Umami) → Run workflow* pentru prima rulare.
-
-Acțiunea (`.github/workflows/statistici.yml`, Ubuntu 26.04, Node 24, fără dependențe) rulează **săptămânal
-(luni)** și **pe 1 ale fiecărei luni**, execută `scripts/umami-snapshot.mjs` și face commit în `stats/`:
+`scripts/colectare-statistici.mjs` rulează **zilnic** (03:23 UTC), la fiecare publicare a site-ului și la cerere
+(*Actions → Statistici și raport de sustenabilitate → Run workflow*) și scrie:
 
 | Fișier | Conținut |
 |---|---|
-| `stats/global.json` | tot instantaneul: perioade (total, 30 zile, 7 zile, luna curentă, luna precedentă), serie lunară, serie zilnică 90 zile, metrici (pagini, surse, țări, dispozitive, browsere, SO, limbi, rezoluții, evenimente) |
-| `stats/lunar.csv`, `zilnic-90-zile.csv`, `pagini.csv`, `surse.csv`, `tari.csv`, `evenimente.csv` | tabele gata de pus într-un raport |
-| `stats/arhiva/AAAA-LL.json` | câte un instantaneu pe lună (istoricul rămâne în Git) |
+| `stats/github.json` | instantaneul complet: trafic depozit (vizualizări, vizitatori unici, clonări, referreri, conținut popular), longevitate (commit-uri pe luni, autori, implementări Pages), disponibilitate (procent, timp de răspuns mediu/p95, pe zile, incidente), conținut (pagini, noutăți, documente, fotografii, mărime), verificarea linkurilor |
+| `stats/trafic-zilnic.csv/.json` | GitHub păstrează doar 14 zile de trafic — aici sunt acumulate **toate** zilele observate, permanent |
+| `stats/disponibilitate.csv` | o linie la fiecare oră (`scripts/monitorizare.mjs`, acțiunea *Monitorizare disponibilitate*): moment, URL, status HTTP, timp de răspuns, octeți |
+| `stats/referreri.csv`, `pagini-populare.csv`, `commituri-lunar.csv`, `linkuri.csv` | tabele gata de pus într-un raport |
+| `stats/arhiva/AAAA-LL.json` | un instantaneu pe lună; istoricul complet rămâne în Git |
 
-Pagina *Statistici vizite* citește `stats/global.json` și afișează indicatorii, graficele și tabelele, cu
-linkuri de descărcare pentru fiecare CSV. Istoricul complet al cifrelor e în istoricul Git al folderului `stats/`.
+**Trafic depozit:** API-ul GitHub *Traffic* cere drept de administrare, pe care `GITHUB_TOKEN` din Actions nu îl are.
+Pentru a-l activa: *Settings → Developer settings → Fine-grained tokens* → token doar pentru depozitul
+`SU-ETIC-web`, permisiuni **Administration: Read** și **Metadata: Read** → pune-l în *Settings → Secrets →
+Actions* ca `STATS_TOKEN`. Fără el, restul statisticilor se colectează oricum.
 
-### 2. Statisticile acestui browser (local)
+**Limită de principiu:** GitHub Pages servește fișiere statice și nu înregistrează vizitele paginilor; nicio soluție
+exclusiv pe GitHub nu poate număra vizitatorii site-ului. „Vizualizările depozitului” privesc pagina depozitului pe
+GitHub. Pe site, contorul de vizualizări din josul fiecărei pagini este local (browserul vizitatorului).
 
-La fel ca la ETIC-web, fiecare pagină are în josul ei un contor „N vizualizări în total, M vizualizări astăzi”,
-iar secțiunea a doua a paginii *Statistici vizite* detaliază vizitele **din browserul curent** (localStorage,
-cheia `suetic_stats`): pe zi/ore/zile ale săptămânii, pe pagini, sesiuni, dispozitive etc., cu export JSON/CSV.
+### 2. Raportul de sustenabilitate (`RAPORT-SUSTENABILITATE.md`)
+
+Generat la fiecare rulare, după modelul „Justificarea sustenabilității — infrastructura digitală ETIC”:
+rezumat executiv, infrastructură și model tehnic, longevitate, disponibilitate și performanță, conținut, trafic,
+mentenanță/securitate/integritate (inclusiv verificarea linkurilor), model economic, tablouri de bord și date
+deschise, concluzie. Toate cifrele sunt verificabile în `stats/`. Pagina *Statistici vizite* îl afișează și oferă
+descărcare / tipărire ca PDF.
+
+### 3. Statisticile acestui browser (local)
+
+La fel ca la ETIC-web: contorul „N vizualizări în total, M vizualizări astăzi” din josul fiecărei pagini și
+statisticile detaliate ale browserului curent (localStorage, cheia `suetic_stats`), cu export JSON/CSV.
 
 ## Publicare pe GitHub Pages
 

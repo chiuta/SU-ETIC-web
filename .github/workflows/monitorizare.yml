@@ -1,0 +1,34 @@
+name: Monitorizare disponibilitate (orar)
+
+on:
+  schedule:
+    - cron: '7 * * * *'         # la fiecare oră, minutul 07
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: statistici-su-etic
+  cancel-in-progress: false
+
+jobs:
+  masurare:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Măsoară disponibilitatea
+        env:
+          SITE_URL: https://su-etic.ro
+        run: node scripts/monitorizare.mjs
+      - name: Publică în depozit
+        run: |
+          git config user.name "Alexio"
+          git config user.email "alexio@trom.tf"
+          git pull --rebase -q || true
+          git add stats/disponibilitate.csv
+          git commit -qm "Monitorizare: $(date -u +'%Y-%m-%d %H:00 UTC') [skip ci]" || exit 0
+          git push
