@@ -1,11 +1,11 @@
 {
-  "generat_la": "2026-12-31T17:59:22.279Z",
+  "generat_la": "2026-12-31T18:07:06.833Z",
   "depozit": "chiuta/SU-ETIC-web",
   "site": "https://su-etic.ro",
   "sursa": "GitHub API + GitHub Actions (fără servicii terțe)",
   "depozit_info": {
     "creat_la": "2026-12-30T12:13:50Z",
-    "ultimul_push": "2026-12-31T17:58:37Z",
+    "ultimul_push": "2026-12-31T18:05:55Z",
     "marime_kb": 691870,
     "ramura": "main",
     "pages": true,
@@ -133,44 +133,44 @@
   },
   "longevitate": {
     "primul_commit": "2026-12-30T12:18:21Z",
-    "ultimul_commit": "2026-12-31T17:58:34Z",
+    "ultimul_commit": "2026-12-31T18:05:52Z",
     "zile_online": 1,
-    "commituri": 18,
+    "commituri": 20,
     "commituri_lunar": [
       {
         "luna": "2026-12",
-        "commituri": 18
+        "commituri": 20
       }
     ],
     "autori": [
       {
         "nume": "Alexio",
-        "commituri": 18
+        "commituri": 20
       }
     ],
-    "implementari_pages": 13,
-    "ultima_implementare": "2026-12-31T17:50:08Z"
+    "implementari_pages": 15,
+    "ultima_implementare": "2026-12-31T18:07:01Z"
   },
   "disponibilitate": {
     "acum": [
       {
         "url": "https://su-etic.ro/",
         "status": 200,
-        "ms": 776,
-        "bytes": 7527182,
+        "ms": 333,
+        "bytes": 7543215,
         "ok": true
       },
       {
         "url": "https://su-etic.ro/index.html",
         "status": 200,
-        "ms": 127,
-        "bytes": 7527182,
+        "ms": 492,
+        "bytes": 7543215,
         "ok": true
       },
       {
         "url": "https://su-etic.ro/poze/2026-05-07/manifest.txt",
         "status": 200,
-        "ms": 145,
+        "ms": 16,
         "bytes": 1079,
         "ok": true
       }
@@ -227,7 +227,7 @@
     "imagini_inline": 385,
     "fotografii_galerie": 249,
     "zile_galerie": 3,
-    "marime_index_bytes": 7543215,
+    "marime_index_bytes": 7543221,
     "cuvinte": 28349,
     "fisier_unic": true,
     "dependente_externe": 0
@@ -237,18 +237,18 @@
     "url": "https://su-etic.ro/#acasa",
     "tool": "Lighthouse 13.9.1, emulare mobil, rețea încetinită (RTT 150 ms, 1.6 Mbps), CPU ×4",
     "scores": {
-      "performance": 51,
-      "accessibility": 90,
+      "performance": 53,
+      "accessibility": 100,
       "bestPractices": 100,
-      "seo": 82
+      "seo": 100
     },
     "metrics": {
-      "fcp": 25.5,
-      "lcp": 25.5,
-      "tbt": 212,
+      "fcp": 25.8,
+      "lcp": 25.8,
+      "tbt": 155,
       "cls": 0,
-      "si": 25.5,
-      "ttfb": 122
+      "si": 25.8,
+      "ttfb": 366
     },
     "probleme": [
       {
@@ -266,7 +266,7 @@
       {
         "categorie": "performance",
         "audit": "total-blocking-time",
-        "scor": 0.88,
+        "scor": 0.94,
         "titlu": "Total Blocking Time"
       },
       {
@@ -274,50 +274,15 @@
         "audit": "speed-index",
         "scor": 0,
         "titlu": "Speed Index"
-      },
-      {
-        "categorie": "accessibility",
-        "audit": "color-contrast",
-        "scor": 0,
-        "titlu": "Background and foreground colors do not have a sufficient contrast ratio."
-      },
-      {
-        "categorie": "accessibility",
-        "audit": "heading-order",
-        "scor": 0,
-        "titlu": "Heading elements are not in a sequentially-descending order"
-      },
-      {
-        "categorie": "accessibility",
-        "audit": "link-in-text-block",
-        "scor": 0,
-        "titlu": "Links rely on color to be distinguishable."
-      },
-      {
-        "categorie": "accessibility",
-        "audit": "landmark-one-main",
-        "scor": 0,
-        "titlu": "Document does not have a main landmark."
-      },
-      {
-        "categorie": "seo",
-        "audit": "meta-description",
-        "scor": 0,
-        "titlu": "Document does not have a meta description"
-      },
-      {
-        "categorie": "seo",
-        "audit": "link-text",
-        "scor": 0,
-        "titlu": "Links do not have descriptive text"
       }
     ]
   },
   "linkuri": {
     "total": 103,
-    "ok": 94,
-    "blocate_pentru_roboti": 4,
-    "rupte": 4,
+    "ok": 96,
+    "blocate_pentru_roboti": 3,
+    "rupte": 2,
+    "neverificabile": 2,
     "detalii": [
       {
         "url": "https://aracip.eu",
@@ -361,7 +326,7 @@
       },
       {
         "url": "https://flourishproject.mt/",
-        "status": 520
+        "status": 202
       },
       {
         "url": "https://fonduri-ue.ro",
@@ -457,7 +422,7 @@
         "status": 200
       },
       {
-        "url": "https://support.google.com/chrome/answer/95647",
+        "url": "https://support.google.com/chrome/answer/95647?hl=ro",
         "status": 404
       },
       {
@@ -694,7 +659,7 @@
       },
       {
         "url": "https://www.instagram.com/eticproiect",
-        "status": 429
+        "status": 200
       },
       {
         "url": "https://www.mfe.gov.ro",
