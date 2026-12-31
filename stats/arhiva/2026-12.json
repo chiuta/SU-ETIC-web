@@ -1,11 +1,11 @@
 {
-  "generat_la": "2026-12-31T17:48:54.125Z",
+  "generat_la": "2026-12-31T17:59:22.279Z",
   "depozit": "chiuta/SU-ETIC-web",
   "site": "https://su-etic.ro",
   "sursa": "GitHub API + GitHub Actions (fără servicii terțe)",
   "depozit_info": {
     "creat_la": "2026-12-30T12:13:50Z",
-    "ultimul_push": "2026-12-31T17:48:34Z",
+    "ultimul_push": "2026-12-31T17:58:37Z",
     "marime_kb": 691870,
     "ramura": "main",
     "pages": true,
@@ -133,48 +133,44 @@
   },
   "longevitate": {
     "primul_commit": "2026-12-30T12:18:21Z",
-    "ultimul_commit": "2026-12-31T17:48:31Z",
+    "ultimul_commit": "2026-12-31T17:58:34Z",
     "zile_online": 1,
-    "commituri": 16,
+    "commituri": 18,
     "commituri_lunar": [
       {
         "luna": "2026-12",
-        "commituri": 16
+        "commituri": 18
       }
     ],
     "autori": [
       {
-        "nume": "AlexioTROM",
-        "commituri": 15
-      },
-      {
         "nume": "Alexio",
-        "commituri": 1
+        "commituri": 18
       }
     ],
-    "implementari_pages": 12,
-    "ultima_implementare": "2026-12-31T17:31:56Z"
+    "implementari_pages": 13,
+    "ultima_implementare": "2026-12-31T17:50:08Z"
   },
   "disponibilitate": {
     "acum": [
       {
         "url": "https://su-etic.ro/",
         "status": 200,
-        "ms": 785,
-        "bytes": 7525947,
+        "ms": 776,
+        "bytes": 7527182,
         "ok": true
       },
       {
         "url": "https://su-etic.ro/index.html",
         "status": 200,
-        "ms": 58,
-        "bytes": 7525947,
+        "ms": 127,
+        "bytes": 7527182,
         "ok": true
       },
       {
         "url": "https://su-etic.ro/poze/2026-05-07/manifest.txt",
         "status": 200,
-        "ms": 15,
+        "ms": 145,
         "bytes": 1079,
         "ok": true
       }
@@ -195,7 +191,7 @@
     "incidente": []
   },
   "continut": {
-    "pagini": 26,
+    "pagini": 27,
     "lista_pagini": [
       "acasa",
       "obiective",
@@ -222,7 +218,8 @@
       "parteneri-unstpb",
       "parteneri-usv",
       "contact",
-      "statistici"
+      "statistici",
+      "calitate"
     ],
     "noutati": 34,
     "documente_legate": 57,
@@ -230,15 +227,96 @@
     "imagini_inline": 385,
     "fotografii_galerie": 249,
     "zile_galerie": 3,
-    "marime_index_bytes": 7527182,
-    "cuvinte": 28128,
+    "marime_index_bytes": 7543215,
+    "cuvinte": 28349,
     "fisier_unic": true,
     "dependente_externe": 0
   },
+  "lighthouse": {
+    "date": "2026-12-31",
+    "url": "https://su-etic.ro/#acasa",
+    "tool": "Lighthouse 13.9.1, emulare mobil, rețea încetinită (RTT 150 ms, 1.6 Mbps), CPU ×4",
+    "scores": {
+      "performance": 51,
+      "accessibility": 90,
+      "bestPractices": 100,
+      "seo": 82
+    },
+    "metrics": {
+      "fcp": 25.5,
+      "lcp": 25.5,
+      "tbt": 212,
+      "cls": 0,
+      "si": 25.5,
+      "ttfb": 122
+    },
+    "probleme": [
+      {
+        "categorie": "performance",
+        "audit": "first-contentful-paint",
+        "scor": 0,
+        "titlu": "First Contentful Paint"
+      },
+      {
+        "categorie": "performance",
+        "audit": "largest-contentful-paint",
+        "scor": 0,
+        "titlu": "Largest Contentful Paint"
+      },
+      {
+        "categorie": "performance",
+        "audit": "total-blocking-time",
+        "scor": 0.88,
+        "titlu": "Total Blocking Time"
+      },
+      {
+        "categorie": "performance",
+        "audit": "speed-index",
+        "scor": 0,
+        "titlu": "Speed Index"
+      },
+      {
+        "categorie": "accessibility",
+        "audit": "color-contrast",
+        "scor": 0,
+        "titlu": "Background and foreground colors do not have a sufficient contrast ratio."
+      },
+      {
+        "categorie": "accessibility",
+        "audit": "heading-order",
+        "scor": 0,
+        "titlu": "Heading elements are not in a sequentially-descending order"
+      },
+      {
+        "categorie": "accessibility",
+        "audit": "link-in-text-block",
+        "scor": 0,
+        "titlu": "Links rely on color to be distinguishable."
+      },
+      {
+        "categorie": "accessibility",
+        "audit": "landmark-one-main",
+        "scor": 0,
+        "titlu": "Document does not have a main landmark."
+      },
+      {
+        "categorie": "seo",
+        "audit": "meta-description",
+        "scor": 0,
+        "titlu": "Document does not have a meta description"
+      },
+      {
+        "categorie": "seo",
+        "audit": "link-text",
+        "scor": 0,
+        "titlu": "Links do not have descriptive text"
+      }
+    ]
+  },
   "linkuri": {
     "total": 103,
-    "ok": 95,
-    "blocate_pentru_roboti": 3,
+    "ok": 94,
+    "blocate_pentru_roboti": 4,
     "rupte": 4,
     "detalii": [
       {
@@ -616,7 +694,7 @@
       },
       {
         "url": "https://www.instagram.com/eticproiect",
-        "status": 200
+        "status": 429
       },
       {
         "url": "https://www.mfe.gov.ro",
