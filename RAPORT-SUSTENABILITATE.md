@@ -1,10 +1,10 @@
 # Justificarea sustenabilității — site-ul proiectului SU-ETIC (su-etic.ro)
 
-*Generat automat la 31 decembrie 2026 de acțiunea GitHub „Statistici și raport de sustenabilitate” din depozitul [chiuta/SU-ETIC-web](https://github.com/chiuta/SU-ETIC-web). Toate cifrele provin din surse verificabile: API-ul GitHub, măsurători efectuate de GitHub Actions și conținutul depozitului. Datele brute sunt în folderul [`stats/`](https://github.com/chiuta/SU-ETIC-web/tree/main/stats).*
+*Generat automat la 01 ianuarie 2027 de acțiunea GitHub „Statistici și raport de sustenabilitate” din depozitul [chiuta/SU-ETIC-web](https://github.com/chiuta/SU-ETIC-web). Toate cifrele provin din surse verificabile: API-ul GitHub, măsurători efectuate de GitHub Actions și conținutul depozitului. Datele brute sunt în folderul [`stats/`](https://github.com/chiuta/SU-ETIC-web/tree/main/stats).*
 
 ## 1. Rezumat executiv
 
-Site-ul oficial al proiectului „Sistem unitar pentru educație timpurie incluzivă și de calitate” (SU-ETIC, SMIS 333468) este publicat ca **fișier HTML unic, auto-conținut**, găzduit gratuit pe GitHub Pages la domeniul propriu **su-etic.ro**, cu tot istoricul modificărilor păstrat în Git. Este online de **1 zi** (din 30 decembrie 2026), are **27 pagini**, **34 anunțuri și știri**, **56 documente oficiale legate**, **249 fotografii** în galerie și **23 actualizări înregistrate**. Disponibilitate măsurată: 100 % din 1 măsurătoare orară, timp de răspuns mediu 1.368 ms (p95 1.368 ms), 0 incident(e). Costul de găzduire și de mentenanță al platformei este **zero**, fără dependențe de servicii terțe, cookie-uri sau abonamente — ceea ce asigură sustenabilitatea tehnică, operațională și economică a prezenței online a proiectului și după încheierea finanțării.
+Site-ul oficial al proiectului „Sistem unitar pentru educație timpurie incluzivă și de calitate” (SU-ETIC, SMIS 333468) este publicat ca **fișier HTML unic, auto-conținut**, găzduit gratuit pe GitHub Pages la domeniul propriu **su-etic.ro**, cu tot istoricul modificărilor păstrat în Git. Este online de **2 zile** (din 30 decembrie 2026), are **27 pagini**, **34 anunțuri și știri**, **56 documente oficiale legate**, **249 fotografii** în galerie și **26 actualizări înregistrate**. Disponibilitate măsurată: 100 % din 3 măsurători orare, timp de răspuns mediu 1.103 ms (p95 1.368 ms), 0 incident(e). Costul de găzduire și de mentenanță al platformei este **zero**, fără dependențe de servicii terțe, cookie-uri sau abonamente — ceea ce asigură sustenabilitatea tehnică, operațională și economică a prezenței online a proiectului și după încheierea finanțării.
 
 ## 2. Infrastructura și modelul tehnic
 
@@ -19,15 +19,15 @@ Site-ul oficial al proiectului „Sistem unitar pentru educație timpurie incluz
 
 ## 3. Longevitate și continuitate
 
-- Primul commit: **30 decembrie 2026**; ultimul: **31 decembrie 2026**; **23 commit-uri** în total, 1 autor.
-- Implementări GitHub Pages înregistrate: **16** (ultima: 31 decembrie 2026).
-- Actualizări pe luni: 2026-12: 23.
+- Primul commit: **30 decembrie 2026**; ultimul: **01 ianuarie 2027**; **26 commit-uri** în total, 1 autor.
+- Implementări GitHub Pages înregistrate: **19** (ultima: 01 ianuarie 2027).
+- Actualizări pe luni: 2026-12: 25 · 2027-01: 1.
 - Site-ul nu depinde de un server propriu, de o bază de date sau de un CMS care trebuie actualizat: nu există componente care să „expire”.
 
 ## 4. Disponibilitate și performanță
 
-- Monitorizare orară din GitHub Actions a adresei `https://su-etic.ro/index.html`: **100 % din 1 măsurătoare orară, timp de răspuns mediu 1.368 ms (p95 1.368 ms), 0 incident(e)**.
-- Măsurătoare la generarea raportului: `/` → HTTP 200, 329 ms, 7.543.221 B; `/index.html` → HTTP 200, 427 ms, 7.543.221 B; `/poze/2026-05-07/manifest.txt` → HTTP 200, 7 ms, 1.079 B.
+- Monitorizare orară din GitHub Actions a adresei `https://su-etic.ro/index.html`: **100 % din 3 măsurători orare, timp de răspuns mediu 1.103 ms (p95 1.368 ms), 0 incident(e)**.
+- Măsurătoare la generarea raportului: `/` → HTTP 200, 481 ms, 7.543.107 B; `/index.html` → HTTP 200, 382 ms, 7.543.107 B; `/poze/2026-05-07/manifest.txt` → HTTP 200, 7 ms, 1.079 B.
 - Niciun incident înregistrat de monitorizare.
 
 ## 5. Conținut și utilitate publică
@@ -48,7 +48,7 @@ Site-ul oficial al proiectului „Sistem unitar pentru educație timpurie incluz
 
 ## 7. Calitate, mentenanță, securitate și integritate
 
-- Audit Lighthouse (Lighthouse 13.9.1, emulare mobil, rețea încetinită (RTT 150 ms, 1.6 Mbps), CPU ×4, 2026-12-31): **Performanță 54**, **Accesibilitate 100**, **Bune practici 100**, **SEO 100** (FCP 25.7 s, LCP 25.7 s, TBT 94 ms, CLS 0). Scorul de performanță pe mobil reflectă alegerea deliberată a unui fișier unic, auto-conținut, descărcat o singură dată și funcțional offline.
+- Audit Lighthouse (Lighthouse 13.9.1, emulare mobil, rețea încetinită (RTT 150 ms, 1.6 Mbps), CPU ×4, 2027-01-01): **Performanță 38**, **Accesibilitate 96**, **Bune practici 100**, **SEO 100** (FCP 25.7 s, LCP 26.2 s, TBT 681 ms, CLS 0). Scorul de performanță pe mobil reflectă alegerea deliberată a unui fișier unic, auto-conținut, descărcat o singură dată și funcțional offline.
 - Pagina publică *Calitate și securitate* afișează aceste scoruri și verifică, la fiecare vizită, în browserul vizitatorului: HTTPS, CSP, cookie-uri, scripturi terțe, gazde externe, stocare locală, urmărire.
 
 - Fără server, fără bază de date, fără autentificare → suprafață de atac minimă; HTTPS impus de GitHub Pages.

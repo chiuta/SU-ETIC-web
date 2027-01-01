@@ -1,20 +1,20 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "url": "https://su-etic.ro/#acasa",
   "tool": "Lighthouse 13.9.1, emulare mobil, rețea încetinită (RTT 150 ms, 1.6 Mbps), CPU ×4",
   "scores": {
-    "performance": 54,
-    "accessibility": 100,
+    "performance": 38,
+    "accessibility": 96,
     "bestPractices": 100,
     "seo": 100
   },
   "metrics": {
     "fcp": 25.7,
-    "lcp": 25.7,
-    "tbt": 94,
+    "lcp": 26.2,
+    "tbt": 681,
     "cls": 0,
     "si": 25.7,
-    "ttfb": 322
+    "ttfb": 312
   },
   "probleme": [
     {
@@ -32,7 +32,7 @@
     {
       "categorie": "performance",
       "audit": "total-blocking-time",
-      "scor": 0.98,
+      "scor": 0.44,
       "titlu": "Total Blocking Time"
     },
     {
@@ -40,6 +40,12 @@
       "audit": "speed-index",
       "scor": 0,
       "titlu": "Speed Index"
+    },
+    {
+      "categorie": "accessibility",
+      "audit": "color-contrast",
+      "scor": 0,
+      "titlu": "Background and foreground colors do not have a sufficient contrast ratio."
     }
   ]
 }
