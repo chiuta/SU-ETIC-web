@@ -1,12 +1,12 @@
 {
-  "generat_la": "2027-01-01T11:30:47.123Z",
+  "generat_la": "2027-01-02T10:39:16.078Z",
   "depozit": "chiuta/SU-ETIC-web",
   "site": "https://su-etic.ro",
   "sursa": "GitHub API + GitHub Actions (fără servicii terțe)",
   "depozit_info": {
     "creat_la": "2026-12-30T12:13:50Z",
-    "ultimul_push": "2027-01-01T06:41:27Z",
-    "marime_kb": 702057,
+    "ultimul_push": "2027-01-02T03:24:24Z",
+    "marime_kb": 702067,
     "ramura": "main",
     "pages": true,
     "domeniu": "su-etic.ro",
@@ -133,9 +133,9 @@
   },
   "longevitate": {
     "primul_commit": "2026-12-30T12:18:21Z",
-    "ultimul_commit": "2027-01-01T06:41:26Z",
-    "zile_online": 2,
-    "commituri": 26,
+    "ultimul_commit": "2027-01-02T03:24:23Z",
+    "zile_online": 3,
+    "commituri": 30,
     "commituri_lunar": [
       {
         "luna": "2026-12",
@@ -143,46 +143,46 @@
       },
       {
         "luna": "2027-01",
-        "commituri": 1
+        "commituri": 5
       }
     ],
     "autori": [
       {
         "nume": "Alexio",
-        "commituri": 26
+        "commituri": 30
       }
     ],
-    "implementari_pages": 19,
-    "ultima_implementare": "2027-01-01T06:42:25Z"
+    "implementari_pages": 23,
+    "ultima_implementare": "2027-01-02T03:25:25Z"
   },
   "disponibilitate": {
     "acum": [
       {
         "url": "https://su-etic.ro/",
         "status": 200,
-        "ms": 481,
+        "ms": 354,
         "bytes": 7543107,
         "ok": true
       },
       {
         "url": "https://su-etic.ro/index.html",
         "status": 200,
-        "ms": 382,
+        "ms": 425,
         "bytes": 7543107,
         "ok": true
       },
       {
         "url": "https://su-etic.ro/poze/2026-05-07/manifest.txt",
         "status": 200,
-        "ms": 7,
+        "ms": 10,
         "bytes": 1079,
         "ok": true
       }
     ],
-    "masuratori": 3,
-    "ok": 3,
+    "masuratori": 6,
+    "ok": 6,
     "procent": 100,
-    "ms_mediu": 1103,
+    "ms_mediu": 1076,
     "ms_p95": 1368,
     "pe_zile": {
       "2026-12-31": {
@@ -192,10 +192,16 @@
         "ms_mediu": 1302
       },
       "2027-01-01": {
+        "n": 3,
+        "ok": 3,
+        "procent": 100,
+        "ms_mediu": 1001
+      },
+      "2027-01-02": {
         "n": 1,
         "ok": 1,
         "procent": 100,
-        "ms_mediu": 704
+        "ms_mediu": 848
       }
     },
     "incidente": []
@@ -243,22 +249,22 @@
     "dependente_externe": 0
   },
   "lighthouse": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "url": "https://su-etic.ro/#acasa",
     "tool": "Lighthouse 13.9.1, emulare mobil, rețea încetinită (RTT 150 ms, 1.6 Mbps), CPU ×4",
     "scores": {
-      "performance": 38,
+      "performance": 46,
       "accessibility": 96,
       "bestPractices": 100,
       "seo": 100
     },
     "metrics": {
-      "fcp": 25.7,
-      "lcp": 26.2,
-      "tbt": 681,
+      "fcp": 26,
+      "lcp": 26.3,
+      "tbt": 370,
       "cls": 0,
-      "si": 25.7,
-      "ttfb": 312
+      "si": 26,
+      "ttfb": 401
     },
     "probleme": [
       {
@@ -276,7 +282,7 @@
       {
         "categorie": "performance",
         "audit": "total-blocking-time",
-        "scor": 0.44,
+        "scor": 0.71,
         "titlu": "Total Blocking Time"
       },
       {
@@ -295,7 +301,7 @@
   },
   "linkuri": {
     "total": 102,
-    "ok": 95,
+    "ok": 96,
     "blocate_pentru_roboti": 4,
     "rupte": 0,
     "neverificabile": 2,
@@ -342,7 +348,7 @@
       },
       {
         "url": "https://flourishproject.mt/",
-        "status": 520
+        "status": 202
       },
       {
         "url": "https://fonduri-ue.ro",

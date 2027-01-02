@@ -1,20 +1,20 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "url": "https://su-etic.ro/#acasa",
   "tool": "Lighthouse 13.9.1, emulare mobil, rețea încetinită (RTT 150 ms, 1.6 Mbps), CPU ×4",
   "scores": {
-    "performance": 38,
+    "performance": 46,
     "accessibility": 96,
     "bestPractices": 100,
     "seo": 100
   },
   "metrics": {
-    "fcp": 25.7,
-    "lcp": 26.2,
-    "tbt": 681,
+    "fcp": 26,
+    "lcp": 26.3,
+    "tbt": 370,
     "cls": 0,
-    "si": 25.7,
-    "ttfb": 312
+    "si": 26,
+    "ttfb": 401
   },
   "probleme": [
     {
@@ -32,7 +32,7 @@
     {
       "categorie": "performance",
       "audit": "total-blocking-time",
-      "scor": 0.44,
+      "scor": 0.71,
       "titlu": "Total Blocking Time"
     },
     {
